@@ -1,0 +1,36 @@
+name: Build Noor Al-Islam APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        run: |
+          mkdir -p build
+          echo "Android APK build setup started"
+
+      - name: Upload build files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noor-Al-Islam-Files
+          path: |
+            index.html
+            manifest.webmanifest
+            sw.js
+            icon-192.png
