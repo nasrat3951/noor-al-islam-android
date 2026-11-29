@@ -1,0 +1,23 @@
+name: Build Noor Al-Islam APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build app package
+        run: |
+          mkdir -p output
+          zip -r output/noor-al-islam-app.zip index.html manifest.webmanifest sw.js icon-192.png
+
+      - name: Upload app package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noor-Al-Islam
+          path: output/noor-al-islam-app.zip
